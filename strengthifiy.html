@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strengthifiy | Minecraft Server</title>
+  <meta name="description" content="Join Strengthifiy - An epic Minecraft server experience. Connect now at Strengthifiy.minehut.gg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --background: #0f0f0f;
+      --foreground: #fafafa;
+      --secondary: #2a2a2a;
+      --secondary-dim: rgba(42,42,42,0.3);
+      --muted-fg: #8a8a8a;
+      --border: #3a3a3a;
+      --radius: 0.625rem;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    main {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1rem;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 48rem;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 10vw, 4.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .tagline {
+      color: var(--muted-fg);
+      font-size: 1.125rem;
+      margin-bottom: 3rem;
+    }
+
+    /* IP Box */
+    .ip-section { margin-bottom: 3rem; }
+
+    .ip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .ip-label {
+      font-size: 0.875rem;
+      color: var(--muted-fg);
+      font-weight: 500;
+    }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted-fg);
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.25rem 0;
+      transition: color 0.15s;
+      font-family: var(--font-sans);
+    }
+    .copy-btn:hover { color: var(--foreground); }
+    .copy-btn svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+
+    .ip-box {
+      background: rgba(42,42,42,0.5);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      text-align: left;
+    }
+    .ip-box code {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--foreground);
+    }
+
+    /* How to Join */
+    .how-to-join { margin-bottom: 3rem; text-align: left; }
+
+    .how-to-join h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .card {
+      background: var(--secondary-dim);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 { font-weight: 500; color: var(--foreground); }
+
+    .copy-btn-sm {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--muted-fg);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0;
+      transition: color 0.15s;
+      font-family: var(--font-sans);
+    }
+    .copy-btn-sm:hover { color: var(--foreground); }
+    .copy-btn-sm svg { width: 0.75rem; height: 0.75rem; }
+
+    ol { list-style: none; }
+    ol li {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--muted-fg);
+      margin-bottom: 0.75rem;
+    }
+    ol li:last-child { margin-bottom: 0; }
+    ol li .num { color: var(--foreground); font-weight: 500; flex-shrink: 0; }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--secondary);
+      color: var(--foreground);
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.25rem;
+      word-break: break-all;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .actions { flex-direction: row; }
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, opacity 0.15s;
+      width: 100%;
+      border: 1px solid transparent;
+    }
+    @media (min-width: 640px) { .btn { width: auto; } }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--foreground);
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--secondary); }
+    .btn-outline:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--foreground);
+      color: var(--background);
+      border-color: transparent;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    .note {
+      font-size: 0.75rem;
+      color: var(--muted-fg);
+      margin-top: 1rem;
+    }
+
+    /* SVG icons inline */
+    .icon-copy, .icon-check { display: inline-block; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="container">
+      <h1>Strengthifiy</h1>
+      <p class="tagline">A StrengthSMP remake</p>
+
+      <!-- Java IP -->
+      <div class="ip-section">
+        <div class="ip-header">
+          <span class="ip-label">Java Edition</span>
+          <button class="copy-btn" onclick="copyIP('java')" id="btn-java">
+            <svg class="icon-copy" id="icon-java" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+            <span id="label-java">Copy</span>
+          </button>
+        </div>
+        <div class="ip-box">
+          <code id="java-ip">Strengthifiy.minehut.gg</code>
+        </div>
+      </div>
+
+      <!-- How to Join -->
+      <div class="how-to-join">
+        <h2>How to Join</h2>
+        <div class="grid">
+          <!-- Java Tutorial -->
+          <div class="card">
+            <h3>Java Edition</h3>
+            <ol>
+              <li><span class="num">1.</span><span>Open Minecraft Java Edition</span></li>
+              <li><span class="num">2.</span><span>Click Multiplayer</span></li>
+              <li><span class="num">3.</span><span>Click Add Server</span></li>
+              <li><span class="num">4.</span><span>Enter the server address: <code class="inline-code">Strengthifiy.minehut.gg</code></span></li>
+              <li><span class="num">5.</span><span>Click Done and join</span></li>
+            </ol>
+          </div>
+
+          <!-- Bedrock Tutorial -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Bedrock Edition</h3>
+              <button class="copy-btn-sm" onclick="copyIP('bedrock')" id="btn-bedrock">
+                <svg id="icon-bedrock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                <span id="label-bedrock">Copy IP</span>
+              </button>
+            </div>
+            <ol>
+              <li><span class="num">1.</span><span>Open Minecraft Bedrock Edition</span></li>
+              <li><span class="num">2.</span><span>Go to Play &gt; Servers</span></li>
+              <li><span class="num">3.</span><span>Scroll down and click Add Server</span></li>
+              <li><span class="num">4.</span><span>Address: <code class="inline-code">Strengthifiy.bedrock.minehut.gg</code></span></li>
+              <li><span class="num">5.</span><span>Port: <code class="inline-code">19132</code></span></li>
+              <li><span class="num">6.</span><span>Save and join the server</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions">
+        <button class="btn btn-outline" disabled>Join our Discord</button>
+        <button class="btn btn-primary" onclick="copyIP('java')" id="btn-main">Copy Java IP</button>
+      </div>
+      <p class="note">Discord server coming soon</p>
+    </div>
+  </main>
+
+  <script>
+    const copyIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1rem;height:1rem"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+    const checkIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:1rem;height:1rem"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const checkIconSm = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:0.75rem;height:0.75rem"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+    function copyIP(type) {
+      const text = type === 'java'
+        ? 'Strengthifiy.minehut.gg'
+        : 'Strengthifiy.bedrock.minehut.gg';
+
+      navigator.clipboard.writeText(text).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      });
+
+      if (type === 'java') {
+        document.getElementById('btn-java').innerHTML = checkIcon + '<span>Copied</span>';
+        document.getElementById('btn-main').textContent = 'Copied!';
+        setTimeout(() => {
+          document.getElementById('btn-java').innerHTML = copyIcon + '<span>Copy</span>';
+          document.getElementById('btn-main').textContent = 'Copy Java IP';
+        }, 2000);
+      } else {
+        document.getElementById('btn-bedrock').innerHTML = checkIconSm + '<span>Copied</span>';
+        setTimeout(() => {
+          document.getElementById('btn-bedrock').innerHTML = checkIconSm.replace('polyline points="20 6 9 17 4 12"', 'rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"') + '<span>Copy IP</span>';
+          // simpler reset:
+          document.getElementById('btn-bedrock').innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:0.75rem;height:0.75rem"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy IP</span>`;
+        }, 2000);
+      }
+    }
+  </script>
+</body>
+</html>
